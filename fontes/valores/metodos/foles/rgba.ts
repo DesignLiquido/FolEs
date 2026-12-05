@@ -8,6 +8,7 @@ export class Rgba extends Metodo {
 
     constructor(vermelho: Simbolo, verde: Simbolo, azul: Simbolo) {
         super();
+        this.traducao = "rgba";
         this.vermelho = Number(vermelho.lexema);
         this.verde = Number(verde.lexema);
         this.azul = Number(azul.lexema);

@@ -5,7 +5,14 @@ import { valoresGerais } from "../modificadores/atributos/gerais";
 import { Seletor } from "../seletores";
 import { SeletorEspacoReservado } from "../seletores/seletor-espaco-reservado";
 import estruturasLmht from "../tradutores/estruturas-lmht";
-import { Valor, ValorNumerico, ValorQualitativo, ValorTexto } from "../valores";
+import {
+    Valor,
+    ValorAbreviacao,
+    ValorNumerico,
+    ValorQualitativo,
+    ValorTexto,
+    ValorVirgula,
+} from "../valores";
 import { MetodoCss } from "../valores/metodos/css/metodo-css";
 import { Metodo } from "../valores/metodos/foles/metodo";
 import { ReferenciaVariavel } from "../valores/referencia-variavel";
@@ -29,8 +36,8 @@ export class ResolvedorReverso {
         valor: Valor,
         valoresAceitos?: { [valorFoles: string]: string }
     ): string {
-        switch (valor.constructor.name) {
-            case 'ReferenciaVariavel':
+        switch (valor.constructor) {
+            case ReferenciaVariavel:
                 const valorReferenciaVariavel = valor as ReferenciaVariavel;
                 const valoresVariavelCorrespondente = this.variaveis[valorReferenciaVariavel.nomeVariavel];
                 if (valoresVariavelCorrespondente === undefined) {
@@ -48,12 +55,12 @@ export class ResolvedorReverso {
 
                 valoresVariavelResolvidos = valoresVariavelResolvidos.slice(0, -1);
                 return valoresVariavelResolvidos;
-            case 'ValorAbreviacao':
+            case ValorAbreviacao:
                 return "/";
-            case 'ValorNumerico':                
+            case ValorNumerico:                
                 const valorNumerico = valor as ValorNumerico;
                 return `${valorNumerico.literalNumerico}${valorNumerico.quantificador || ''}`;
-            case 'ValorQualitativo':
+            case ValorQualitativo:
                 const valorQualitativo = valor as ValorQualitativo;
                 let traducaoQualitativo: any = undefined;
 
@@ -74,10 +81,10 @@ export class ResolvedorReverso {
                 if (!traducaoQualitativo) traducaoQualitativo = valorQualitativo.qualitativo;
 
                 return `${traducaoQualitativo}`;
-            case 'ValorTexto':
+            case ValorTexto:
                 const valorTexto = valor as ValorTexto;
                 return valorTexto.literalTexto;
-            case 'ValorVirgula':
+            case ValorVirgula:
                 return ",";
             default:
                 // Valor é RGB, RGBA, HSL, HSLA ou HEX, ou seja, um método.
@@ -209,14 +216,14 @@ export class ResolvedorReverso {
         }
 
         for (const declaracao of declaracoes) {
-            switch (declaracao.constructor.name) {
-                case "BlocoDeclaracao":
+            switch (declaracao.constructor) {
+                case BlocoDeclaracao:
                     resultado += this.resolverBlocoDeclaracao(
                         declaracao as BlocoDeclaracao,
                         textoSeletorAnterior,
                     );
                     break;
-                case "DeclaracaoVariavel":
+                case DeclaracaoVariavel:
                     this.resolverDeclaracaoVariavel(
                         declaracao as DeclaracaoVariavel
                     );

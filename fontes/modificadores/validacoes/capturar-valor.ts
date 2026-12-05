@@ -20,11 +20,9 @@ export function capturarValor(valores: Valor[]): {
         valorMapeado.valor = valores[0].literalTexto;
         valorMapeado.valor = valorMapeado.valor.replace(/^["']|["']$/g, '');
     } else if (valores[0] instanceof Metodo || valores[0] instanceof MetodoCss) {
-        if (valores[0].traducao) {
-            valorMapeado.valor = valores[0].traducao;
-        } else {
-            valorMapeado.valor = valores[0].constructor.name.toLowerCase();
-        }
+        // Todo método informa a própria `traducao`: nomes de classes não
+        // sobrevivem a empacotadores.
+        valorMapeado.valor = valores[0].traducao;
         valorMapeado.metodo = true;
     }
 

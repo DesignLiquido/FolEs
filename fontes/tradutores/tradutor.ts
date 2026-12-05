@@ -1,6 +1,7 @@
 import * as vlq from "vlq";
 
 import { BlocoDeclaracao, Declaracao, DeclaracaoVariavel } from "../declaracoes";
+import { NomesEstruturasLmht } from "../estruturas/dicionario-estruturas-lmht";
 import { SeletorEstruturasHtml } from "../estruturas/seletor-estruturas-html";
 import { Modificador } from "../modificadores";
 import {
@@ -46,7 +47,7 @@ export class Tradutor {
     }
 
     private traduzirSeletorEstrutura(seletor: SeletorEstrutura): Seletor {
-        const seletorLmht: string = String(seletor.estrutura.constructor.name).toLowerCase();
+        const seletorLmht: string = NomesEstruturasLmht.get(seletor.estrutura.constructor);
         const traducaoSeletor: string = estruturasHtml[seletorLmht];
 
         const novosPragmasSeletor =
