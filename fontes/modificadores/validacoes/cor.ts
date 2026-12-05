@@ -1,5 +1,9 @@
 import { Valor } from "../../valores";
 import { HexadecimalCor } from "../../valores/metodos/foles/hexadecimal-cor";
+import { Hsl } from "../../valores/metodos/foles/hsl";
+import { Hsla } from "../../valores/metodos/foles/hsla";
+import { Rgb } from "../../valores/metodos/foles/rgb";
+import { Rgba } from "../../valores/metodos/foles/rgba";
 import { cores } from "../atributos/cores";
 import { valoresGlobais } from "../atributos/globais";
 import { capturarValor } from "./capturar-valor";
@@ -25,9 +29,10 @@ export function validarValorCor(
                 );
             }
         } else if (
-            !["rgb", "rgba", "hsl", "hsla"].includes(
-                valores[0].constructor.name.toLowerCase(),
-            )
+            !(valores[0] instanceof Rgb) &&
+            !(valores[0] instanceof Rgba) &&
+            !(valores[0] instanceof Hsl) &&
+            !(valores[0] instanceof Hsla)
         ) {
             throw new Error(
                 `Modificador ou variável '${nomePropriedade}' com método '${valores[0].constructor.name}' inválido. Métodos aceitos:

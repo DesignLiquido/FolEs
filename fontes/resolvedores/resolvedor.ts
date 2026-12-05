@@ -207,14 +207,14 @@ export class Resolvedor {
         }
 
         for (const declaracao of declaracoes) {
-            switch (declaracao.constructor.name) {
-                case "BlocoDeclaracao":
+            switch (declaracao.constructor) {
+                case BlocoDeclaracao:
                     resultado += this.resolverBlocoDeclaracao(
                         declaracao as BlocoDeclaracao,
                         textoSeletorAnterior,
                     );
                     break;
-                case "DeclaracaoVariavel":
+                case DeclaracaoVariavel:
                     this.resolverDeclaracaoVariavel(
                         declaracao as DeclaracaoVariavel
                     );

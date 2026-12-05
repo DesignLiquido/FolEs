@@ -8,6 +8,7 @@ export class Hsl extends Metodo {
 
     constructor(matiz: Simbolo, saturacao: Simbolo, luminosidade: Simbolo) {
         super();
+        this.traducao = "hsl";
         this.matiz = Number(matiz.lexema);
         this.saturacao = Number(saturacao.lexema);
         this.luminosidade = Number(luminosidade.lexema);

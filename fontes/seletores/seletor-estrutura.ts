@@ -1,3 +1,4 @@
+import { NomesEstruturasLmht } from "../estruturas/dicionario-estruturas-lmht";
 import { Estrutura } from "../estruturas/estrutura";
 import { Pseudoclasse } from "../pseudoclasses/pseudoclasse";
 import { Seletor } from "./seletor";
@@ -15,18 +16,8 @@ export class SeletorEstrutura extends Seletor {
     }
 
     paraTexto() {
-        const nomeTag = this.estrutura.constructor.name;
-
-        // Convertendo a primeira letra em minúscula
-        const nomeTagFormatado =
-            nomeTag.charAt(0).toLowerCase() + nomeTag.slice(1);
-
-        // Convertendo as letras maiúsculas restantes para minúsculas antecedidas por hífen.
-        // Desta forma, as classes em camelCase (ex.: areaTexto) viram kebab-case (area-texto)
-        let resultado = nomeTagFormatado.replace(
-            /[A-Z]/g,
-            (letter) => `-${letter.toLowerCase()}`,
-        );
+        // Nome FolEs em kebab-case (ex.: `AreaTexto` vira `area-texto`).
+        let resultado = NomesEstruturasLmht.get(this.estrutura.constructor);
 
         if (this.pseudoclasse !== undefined && this.pseudoclasse !== null) {
             resultado += `:${this.pseudoclasse.pseudoclasseCss}`;

@@ -5,6 +5,7 @@ export class HexadecimalCor extends Metodo {
 
     constructor(codigo: string) {
         super();
+        this.traducao = "hexadecimalcor";
         this.codigo = codigo;
     }
 

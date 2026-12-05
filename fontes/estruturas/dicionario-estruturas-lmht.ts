@@ -188,3 +188,15 @@ export const DicionarioEstruturasLmht: { [nomeFolEs: string]: any } = {
     variavel: Variavel,
     variável: Variavel,
 };
+
+/**
+ * Nome FolEs canônico (a primeira chave do dicionário) de cada estrutura LMHT,
+ * indexado pela classe. Nomes de classes (`constructor.name`) não servem para
+ * isso, porque empacotadores podem renomeá-las.
+ */
+export const NomesEstruturasLmht = new Map<unknown, string>();
+for (const [nomeFolEs, estrutura] of Object.entries(DicionarioEstruturasLmht)) {
+    if (!NomesEstruturasLmht.has(estrutura)) {
+        NomesEstruturasLmht.set(estrutura, nomeFolEs);
+    }
+}
