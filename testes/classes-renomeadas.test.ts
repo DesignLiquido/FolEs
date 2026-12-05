@@ -17,7 +17,7 @@ import { ReferenciaVariavel } from "../fontes/valores/referencia-variavel";
  * `AreaTexto` para `AreaTexto2`. Estes testes simulam isso e verificam que a
  * tradução não depende de `constructor.name`.
  */
-function comClassesRenomeadas<T>(classes: Function[], funcao: () => T): T {
+function comClassesRenomeadas<T>(classes: Array<{ name: string }>, funcao: () => T): T {
     const originais = classes.map((classe) => Object.getOwnPropertyDescriptor(classe, "name"));
     classes.forEach((classe) =>
         Object.defineProperty(classe, "name", { value: `${classe.name}2`, configurable: true }),
